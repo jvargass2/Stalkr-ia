@@ -17,11 +17,7 @@ from crewai.tools import tool
 # If using Gemini, export the gemini api key in your local machine
 # os.environ["GEMINI_API_KEY"] = os.getenv("GEMINI_API_KEY")
 
-# NOTA SOBRE CONSISTENCIA:
-# temperature=0.0 ayuda, pero no elimina la variabilidad por si solo. Si tu backend
-# de Ollama la soporta, fijar un "seed" ayuda a que el muestreo sea reproducible
-# entre corridas con el mismo input. Si tu version de litellm/crewai ignora esta
-# clave, no genera error, simplemente no tiene efecto.
+
 llm_config = {
     # "model": "gemini-2.0-flash",
     "model": "ollama/llama3.1",
@@ -29,11 +25,6 @@ llm_config = {
     "temperature": 0.0,
     "seed": 42,
 }
-
-# ---------------------------------------------------------------------------
-# MODELOS DE DATOS (fuerzan una estructura fija en la salida de cada Task,
-# en vez de dejar que el LLM decida el formato de texto libre cada vez)
-# ---------------------------------------------------------------------------
 
 class PortInfo(BaseModel):
     port: int
@@ -66,12 +57,6 @@ class VulnFinding(BaseModel):
 class PentestOutput(BaseModel):
     vulnerabilities: List[VulnFinding] = Field(default_factory=list)
 
-
-# ---------------------------------------------------------------------------
-# TOOLS - ahora devuelven JSON estructurado en vez de texto crudo de consola.
-# Esto es lo que mas reduce la variabilidad: el LLM ya no tiene que "leer" e
-# interpretar una tabla de nmap o un log de whatweb, solo relaya JSON.
-# ---------------------------------------------------------------------------
 
 @tool("real_nmap_scan")
 def tool_real_nmap_scan(target: str) -> str:
