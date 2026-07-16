@@ -62,9 +62,13 @@ The final report is written to `Real_Pentesting_Report.pdf` in the working direc
 ---
 ## Next updates
 Add new tools.
+
 More options for reports formats.
+
 Agents loops and more thinking on vulnerabilities.
+
 Explotation with human approve. (Dangerous)
+
 
 ## Troubleshooting — common errors
 
